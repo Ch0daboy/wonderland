@@ -1,0 +1,165 @@
+/* Rich Text Editor Styles */
+.rich-text-editor {
+  margin-bottom: 20px;
+}
+
+.rich-text-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+.rich-text-wrapper {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rich-text-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.rich-text-wrapper.error {
+  border-color: #ef4444;
+}
+
+.rich-text-wrapper.error:focus-within {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Quill Editor Customization */
+.rich-text-wrapper .ql-toolbar {
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  padding: 8px 12px;
+}
+
+.rich-text-wrapper .ql-container {
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rich-text-wrapper .ql-editor {
+  padding: 12px;
+  min-height: 100px;
+  color: #333;
+}
+
+.rich-text-wrapper .ql-editor.ql-blank::before {
+  color: #9ca3af;
+  font-style: normal;
+  left: 12px;
+  right: 12px;
+}
+
+.rich-text-wrapper .ql-editor p {
+  margin-bottom: 8px;
+}
+
+.rich-text-wrapper .ql-editor ul,
+.rich-text-wrapper .ql-editor ol {
+  margin-bottom: 8px;
+  padding-left: 20px;
+}
+
+.rich-text-wrapper .ql-editor li {
+  margin-bottom: 4px;
+}
+
+.rich-text-wrapper .ql-editor h1,
+.rich-text-wrapper .ql-editor h2,
+.rich-text-wrapper .ql-editor h3 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.rich-text-wrapper .ql-editor h1 {
+  font-size: 1.25em;
+}
+
+.rich-text-wrapper .ql-editor h2 {
+  font-size: 1.125em;
+}
+
+.rich-text-wrapper .ql-editor h3 {
+  font-size: 1em;
+}
+
+/* Toolbar Button Styling */
+.rich-text-wrapper .ql-toolbar .ql-formats {
+  margin-right: 15px;
+}
+
+.rich-text-wrapper .ql-toolbar .ql-formats:last-child {
+  margin-right: 0;
+}
+
+.rich-text-wrapper .ql-toolbar button {
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.rich-text-wrapper .ql-toolbar button:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+.rich-text-wrapper .ql-toolbar button.ql-active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.rich-text-wrapper .ql-toolbar .ql-picker {
+  color: #374151;
+}
+
+.rich-text-wrapper .ql-toolbar .ql-picker-options {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  padding: 4px 0;
+}
+
+.rich-text-wrapper .ql-toolbar .ql-picker-item:hover {
+  background: #f3f4f6;
+}
+
+/* Error State */
+.error-text {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .rich-text-wrapper .ql-toolbar {
+    padding: 6px 8px;
+  }
+  
+  .rich-text-wrapper .ql-toolbar .ql-formats {
+    margin-right: 10px;
+  }
+  
+  .rich-text-wrapper .ql-toolbar button {
+    padding: 3px 5px;
+  }
+  
+  .rich-text-wrapper .ql-editor {
+    padding: 8px;
+    min-height: 80px;
+  }
+}

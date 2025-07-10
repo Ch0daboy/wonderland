@@ -1,0 +1,827 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Setup Project Infrastructure and Database Schema",
+        "description": "Initialize the project structure, configure development environment, and create database schemas for core entities",
+        "details": "Set up React.js frontend with Vite/Create React App, Node.js/Express backend, PostgreSQL for structured data (users, campaigns, sessions), MongoDB for campaign content. Configure Redis for session management. Set up environment variables for API keys. Create initial database schemas for Users (id, username, email, password_hash, created_at, profile_data), Campaigns (id, creator_id, title, description, content, ai_personality, created_at, updated_at), Sessions (id, campaign_id, participants, state, chat_logs, created_at), and basic relationships. Configure CORS, middleware, and basic security headers.",
+        "testStrategy": "Verify database connections, test environment variable loading, confirm all services start successfully, validate schema creation and basic CRUD operations",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Frontend Environment Setup",
+            "description": "Set up a React environment using tools like Create React App or Vite.",
+            "dependencies": [],
+            "details": "Install Node.js, create a new React project, and configure necessary dependencies.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Backend Environment Setup",
+            "description": "Configure a Node.js backend with Express.",
+            "dependencies": [],
+            "details": "Initialize a new Node.js project, install Express, and set up necessary middleware.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "PostgreSQL Schema Design",
+            "description": "Design and implement a database schema for PostgreSQL.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create tables and relationships based on application requirements.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "MongoDB Schema Design",
+            "description": "Design and implement a database schema for MongoDB.",
+            "dependencies": [
+              2
+            ],
+            "details": "Create collections and documents based on application requirements.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Redis Configuration",
+            "description": "Configure Redis for caching and session management.",
+            "dependencies": [
+              2
+            ],
+            "details": "Install Redis client, configure connection settings, and integrate with the backend.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Security Middleware Configuration",
+            "description": "Implement security middleware for the backend.",
+            "dependencies": [
+              2,
+              5
+            ],
+            "details": "Use tools like Helmet and CORS to secure HTTP requests.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Implement User Authentication System",
+        "description": "Create secure user registration, login, and profile management with JWT-based authentication",
+        "details": "Implement user registration with email/username/password, bcrypt for password hashing, JWT token generation and validation middleware. Create login/logout endpoints, password reset functionality, and basic user profile management. Add input validation using Joi or similar. Implement rate limiting for auth endpoints. Create protected route middleware for securing API endpoints. Set up session management with Redis for token blacklisting on logout.",
+        "testStrategy": "Unit tests for auth functions, integration tests for registration/login flows, test password hashing and JWT validation, verify rate limiting works, test protected routes",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Implement User Registration Endpoint",
+            "description": "Create an API endpoint to handle new user registrations, including input validation, password hashing, and storing user data securely.",
+            "dependencies": [],
+            "details": "This subtask involves designing the registration route, validating user input (e.g., email format, password strength), hashing passwords securely using a library like bcrypt, and saving the user record in the database.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Develop Login and Logout Endpoints",
+            "description": "Build endpoints for user login to authenticate credentials and issue JWT tokens, and logout to invalidate tokens or clear client-side session data.",
+            "dependencies": [
+              1
+            ],
+            "details": "The login endpoint will verify user credentials against stored data, generate a JWT token upon success, and return it to the client. The logout endpoint will handle token invalidation or client-side cleanup as appropriate.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Create JWT Authentication Middleware",
+            "description": "Implement middleware to validate JWT tokens on protected routes, ensuring only authenticated users can access them.",
+            "dependencies": [
+              2
+            ],
+            "details": "This middleware will extract the JWT from the Authorization header, verify its signature and claims using a secret key, and attach the decoded user information to the request object for downstream handlers.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement Password Reset Functionality",
+            "description": "Develop endpoints and logic to allow users to reset their passwords securely via email verification or token-based reset links.",
+            "dependencies": [
+              1
+            ],
+            "details": "This includes creating a request password reset endpoint that sends a secure, time-limited token to the user's email, and a reset password endpoint that verifies the token and updates the password after hashing.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Add Rate Limiting to Authentication Endpoints",
+            "description": "Integrate rate limiting middleware to protect registration, login, and password reset endpoints from brute force and abuse.",
+            "dependencies": [
+              1,
+              2,
+              4
+            ],
+            "details": "Configure rate limiting rules to restrict the number of requests per IP or user within a time window, returning appropriate error responses when limits are exceeded.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Build Frontend Authentication and Navigation",
+        "description": "Create React components for user authentication, routing, and basic navigation structure",
+        "details": "Set up React Router for navigation, create Login/Register components with form validation, implement JWT token storage in localStorage/sessionStorage with automatic refresh. Create AuthContext for managing authentication state, protected route components, and logout functionality. Build responsive navigation header with user profile dropdown. Implement form validation with libraries like Formik or React Hook Form. Add loading states and error handling for authentication flows.",
+        "testStrategy": "Test authentication flows, verify protected routes work correctly, test token refresh mechanism, validate form inputs, test responsive design on mobile devices",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Setup React Router",
+            "description": "Install and configure React Router in the React project, including setting up BrowserRouter and basic route structure.",
+            "dependencies": [],
+            "details": "Initialize React Router by wrapping the app with <BrowserRouter> and define basic routes for Home, Login, Register, Dashboard, etc.\n<info added on 2025-07-09T12:37:49.668Z>\nImplementation completed successfully. Set up React Router v6.28.0 with BrowserRouter wrapper in main.jsx. Created basic page components (Home, Login, Register, Dashboard) with placeholder content. Configured route structure in App.jsx with proper navigation links. Downgraded react-router-dom from v6.30.0 to v6.28.0 to ensure Node.js 18 compatibility. All routes tested and working correctly. Build process verified with no errors.\n</info added on 2025-07-09T12:37:49.668Z>",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Create Login and Register Form Components",
+            "description": "Develop reusable and validated login and registration form components for user authentication.",
+            "dependencies": [
+              1
+            ],
+            "details": "Build controlled form components with input validation and state management for login and registration, including form submission handlers.\n<info added on 2025-07-09T12:40:29.810Z>\nImplementation completed successfully. Created reusable form components including Input and Button with comprehensive error handling, loading states, and consistent styling. Implemented LoginForm and RegisterForm components with robust email/password validation, form state management using React hooks, and proper submission handlers. Updated Login and Register pages to integrate the form components with asynchronous API calls, error handling, and navigation flow. All components compile without errors and provide proper user feedback through loading states and error displays.\n</info added on 2025-07-09T12:40:29.810Z>",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Implement AuthContext for Authentication State",
+            "description": "Create an AuthContext using React Context API to manage authentication state and provide login/logout methods.",
+            "dependencies": [
+              2
+            ],
+            "details": "Set up AuthContext provider with user state, login and logout functions, and expose a custom useAuth hook for consuming authentication state.\n<info added on 2025-07-09T12:43:24.079Z>\nSuccessfully implemented comprehensive AuthContext for authentication state management. Created AuthContext with React Context API using useReducer for state management with actions for login, register, logout, and error handling. Implemented AuthProvider component with user state management, token storage in localStorage, and automatic authentication restoration on app load. Added login/logout functions with proper API calls, error handling, and state updates. Created useAuth custom hook for consuming authentication state. Integrated AuthProvider with main app and updated login/register pages to use AuthContext. Added logout functionality to Dashboard page. All components build successfully and provide proper authentication state management.\n</info added on 2025-07-09T12:43:24.079Z>",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Setup Protected Routes",
+            "description": "Implement protected routes that restrict access to authenticated users and redirect unauthenticated users to login.",
+            "dependencies": [
+              3
+            ],
+            "details": "Create a RequireAuth component that checks authentication state from AuthContext and conditionally renders children or redirects to login.\n<info added on 2025-07-09T12:45:47.789Z>\nImplementation completed successfully. Created RequireAuth component with authentication state checking from AuthContext that conditionally renders children or redirects unauthenticated users to login page. Added loading states and proper navigation handling. Updated App.jsx to wrap Dashboard page with RequireAuth protection. Enhanced Login component to handle post-authentication redirects using location state. Implemented comprehensive error handling and user feedback throughout the authentication flow. Created NotFound page for improved user experience. All protected routes tested and verified working - unauthenticated users are properly redirected to login while authenticated users can access protected content without issues.\n</info added on 2025-07-09T12:45:47.789Z>",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Build Responsive Navigation UI",
+            "description": "Develop a responsive navigation bar that adapts to different screen sizes and reflects authentication status.",
+            "dependencies": [
+              3
+            ],
+            "details": "Create a navigation component that shows different links based on authentication state and includes responsive design for mobile and desktop.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Integrate OpenAI API for Basic Content Generation",
+        "description": "Set up OpenAI API integration with content generation functions for NPCs, locations, and plot hooks",
+        "details": "Configure OpenAI API client with GPT-4, create content generation service with functions for generating NPCs (name, description, personality traits), locations (name, description, notable features), and plot hooks (brief story starters). Implement prompt engineering for consistent D&D 5e style content. Add content filtering and moderation checks. Create rate limiting and caching for API calls. Implement error handling for API failures with fallback responses. Store generated content in MongoDB with metadata about generation parameters.",
+        "testStrategy": "Test API integration, verify content quality and consistency, test rate limiting, validate content filtering, test error handling and fallbacks",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "API Client Configuration",
+            "description": "Configure API client for performance and reliability, including setting request timeouts and handling sensitive data securely.",
+            "dependencies": [],
+            "details": "Set up API client with appropriate timeouts and secure data handling practices.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Content Generation Functions",
+            "description": "Develop functions for generating content for NPCs, locations, and plot hooks using the configured API client.",
+            "dependencies": [
+              1
+            ],
+            "details": "Implement content generation logic for NPCs, locations, and plot hooks.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Prompt Engineering",
+            "description": "Design and optimize prompts for effective content generation, ensuring clarity and specificity.",
+            "dependencies": [
+              2
+            ],
+            "details": "Craft well-defined prompts to guide AI content generation.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Content Filtering and Moderation",
+            "description": "Implement content filtering and moderation to ensure generated content meets quality and safety standards.",
+            "dependencies": [
+              3
+            ],
+            "details": "Develop algorithms to filter and moderate AI-generated content.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Caching and Rate Limiting",
+            "description": "Implement caching to reduce redundant requests and rate limiting to prevent API abuse.",
+            "dependencies": [
+              4
+            ],
+            "details": "Set up caching mechanisms and rate limiting to optimize API usage.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Create Campaign Creation Interface",
+        "description": "Build user interface for creating campaigns with AI-assisted content generation tools",
+        "details": "Create multi-step campaign creation form with title, description, difficulty level, estimated duration, and themes. Integrate AI content generation buttons for NPCs, locations, and plot hooks with real-time preview. Implement rich text editor for campaign descriptions using libraries like React-Quill or TinyMCE. Add image upload functionality for campaign artwork with AWS S3 integration. Create campaign preview mode and draft saving functionality. Implement form validation and progress indicators. Add tagging system for campaign categorization.",
+        "testStrategy": "Test campaign creation flow, verify AI integration works smoothly, test file uploads, validate form data, test draft saving and loading functionality",
+        "priority": "medium",
+        "dependencies": [
+          3,
+          4
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Multi-Step Form Creation",
+            "description": "Design and implement a multi-step form with clear progress indicators and intuitive navigation.",
+            "dependencies": [],
+            "details": "Ensure the form is mobile-friendly and has a consistent visual design.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "AI Content Generation Integration",
+            "description": "Integrate AI content generation capabilities into the form to enhance user experience.",
+            "dependencies": [],
+            "details": "Use AI to assist in generating form content or suggestions based on user input.\n<info added on 2025-07-10T14:03:11.963Z>\nSuccessfully implemented AI content generation integration into MultiStepCampaignForm.jsx with comprehensive features including AI-assisted generation for campaign titles, descriptions, and AI personality names using existing backend APIs (plot-hook and NPC endpoints). Added properly styled AI assist buttons with gradient design, hover effects, and loading states throughout the form. Integrated with existing notification system for user feedback and included fallback content handling for failed AI generation attempts. Also added AI tools preview section in the final review step to showcase available AI assistance features. The implementation provides seamless user experience by leveraging existing backend content generation services.\n</info added on 2025-07-10T14:03:11.963Z>",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Rich Text Editor Setup",
+            "description": "Implement a rich text editor within the form for users to format their input.",
+            "dependencies": [],
+            "details": "Ensure the editor is user-friendly and compatible with various devices.",
+            "status": "in-progress",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Image Upload with AWS S3",
+            "description": "Configure image upload functionality using AWS S3 for secure storage.",
+            "dependencies": [],
+            "details": "Implement proper access controls and validation for uploaded images.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Draft Saving Mechanism",
+            "description": "Develop a feature to save form drafts for users to resume later.",
+            "dependencies": [
+              1
+            ],
+            "details": "Ensure saved drafts are accessible and can be resumed from where the user left off.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Form Validation",
+            "description": "Implement robust form validation to ensure data accuracy and prevent errors.",
+            "dependencies": [
+              1,
+              5
+            ],
+            "details": "Use immediate field validation and clear error handling to enhance user experience.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Tagging System Implementation",
+            "description": "Create a tagging system to categorize and organize form submissions.",
+            "dependencies": [
+              6
+            ],
+            "details": "Ensure the tagging system is intuitive and integrates well with existing workflows.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "Implement Campaign Discovery and Browsing",
+        "description": "Create interface for users to browse, search, and filter published campaigns",
+        "details": "Build campaign browse page with grid/list view toggle, implement search functionality with full-text search using PostgreSQL or Elasticsearch. Create filtering by difficulty, theme, duration, player count, and creator. Add sorting options (newest, most popular, highest rated). Implement pagination for large result sets. Create campaign detail page with full description, creator info, and join options. Add campaign rating and review system. Implement campaign bookmarking/favorites functionality with user collections.",
+        "testStrategy": "Test search functionality, verify filters work correctly, test pagination, validate campaign detail pages, test rating system",
+        "priority": "medium",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Campaign Browse UI",
+            "description": "Create the user interface for browsing campaigns, including layout, navigation, and display of campaign summaries.",
+            "dependencies": [],
+            "details": "Focus on an intuitive layout that allows users to easily view and navigate through available campaigns. Include key campaign metrics and summary information for quick scanning.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Campaign Search Functionality",
+            "description": "Develop the search feature to allow users to find campaigns based on keywords or other criteria.",
+            "dependencies": [
+              1
+            ],
+            "details": "Integrate a search bar with backend support to query campaigns efficiently. Ensure search results update dynamically and are relevant to user input.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Develop Filtering and Sorting Features",
+            "description": "Add filtering options and sorting capabilities to refine campaign lists based on attributes like date, status, or performance.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Implement UI controls for filters and sorting, and connect them to backend logic to update the campaign list accordingly.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Implement Pagination for Campaign Listings",
+            "description": "Create pagination controls to manage the display of large numbers of campaigns in the browse interface.",
+            "dependencies": [
+              1,
+              2,
+              3
+            ],
+            "details": "Design and develop pagination UI elements and backend support to load campaigns in pages, improving performance and usability.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Build Campaign Detail Page",
+            "description": "Develop a detailed view page for individual campaigns showing comprehensive information and metrics.",
+            "dependencies": [
+              1
+            ],
+            "details": "Include campaign metadata, performance data, and visual workflow or steps if applicable. Ensure easy navigation back to browse or search results.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Create Rating and Review System",
+            "description": "Implement a user-generated content feature allowing users to rate and review campaigns.",
+            "dependencies": [
+              5
+            ],
+            "details": "Design UI components for submitting and displaying ratings and reviews. Develop backend support for storing and retrieving user feedback securely.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Build Friend System and Social Features",
+        "description": "Implement friend connections, user profiles, and basic social interaction features",
+        "details": "Create friend request system with send/accept/decline functionality, implement user search and discovery. Build user profile pages showing gaming history, favorite campaigns, and achievements. Create activity feeds showing friends' campaign participation and achievements. Add privacy settings for profiles and activity visibility. Implement notification system for friend requests and activity updates. Create user blocking and reporting functionality. Add basic user settings for notifications and privacy preferences.",
+        "testStrategy": "Test friend request flows, verify privacy settings work, test notification system, validate user search functionality, test blocking/reporting features",
+        "priority": "medium",
+        "dependencies": [
+          2
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Friend Request Flow",
+            "description": "Create the workflow and UI/UX for sending, receiving, accepting, and rejecting friend requests, including state management for pending and confirmed friendships.",
+            "dependencies": [],
+            "details": "Define API endpoints, database schema for friend requests, and handle edge cases such as duplicate requests or mutual requests.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement User Search Functionality",
+            "description": "Develop the search feature allowing users to find others by name, username, or other attributes with efficient querying and ranking.",
+            "dependencies": [],
+            "details": "Optimize search queries for performance, consider privacy filters, and support partial and fuzzy matching.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Develop Profile Pages",
+            "description": "Build user profile pages displaying personal information, friend lists, activity summaries, and privacy settings visibility.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Ensure dynamic content loading, privacy-aware data display, and editable profile sections.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Create Activity Feeds",
+            "description": "Implement real-time or near-real-time activity feeds showing user actions, friend activities, and relevant updates.",
+            "dependencies": [
+              1,
+              3
+            ],
+            "details": "Design feed algorithms, handle pagination, and integrate with notification systems for updates.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Configure Privacy Settings",
+            "description": "Develop comprehensive privacy controls allowing users to manage visibility of their profiles, posts, friend lists, and searchability.",
+            "dependencies": [
+              3
+            ],
+            "details": "Include granular settings, default privacy levels, and enforcement mechanisms across features.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Build Notification System",
+            "description": "Create a notification system to alert users about friend requests, messages, activity feed updates, and other social interactions.",
+            "dependencies": [
+              1,
+              4
+            ],
+            "details": "Support push notifications, in-app alerts, and notification preferences.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Implement Blocking and Reporting Features",
+            "description": "Develop mechanisms for users to block or report others to maintain safety and enforce community guidelines.",
+            "dependencies": [
+              1,
+              3,
+              5
+            ],
+            "details": "Ensure blocked users cannot interact or view content, and reports trigger moderation workflows.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Implement Party Formation and Management",
+        "description": "Create system for forming parties, inviting players, and managing group participation in campaigns",
+        "details": "Build party creation interface with campaign selection and player invitation system. Implement invite management (send/accept/decline) with email notifications. Create party management dashboard showing member status, roles, and readiness. Add party chat functionality for coordination. Implement waiting lists for full campaigns. Create party composition validation (minimum/maximum players, required roles). Add party leadership features for organizing sessions. Implement party disbanding and member removal functionality.",
+        "testStrategy": "Test party creation and invitation flows, verify party management features, test chat functionality, validate party composition rules",
+        "priority": "medium",
+        "dependencies": [
+          7
+        ],
+        "status": "done",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Design Party Creation UI",
+            "description": "Create the user interface for party creation, including form inputs for party details, date/time selection, and initial settings.",
+            "dependencies": [],
+            "details": "Focus on usability and clarity, using design patterns for forms and guidance to ensure users can easily create a party.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Invitation Management",
+            "description": "Develop the system to send, receive, and manage party invitations, including invitation status tracking and notifications.",
+            "dependencies": [
+              1
+            ],
+            "details": "Integrate invitation workflows with party creation and ensure real-time updates for invitees and hosts.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Build Party Dashboard",
+            "description": "Create a dashboard for party overview, showing party details, participant list, invitation status, and key controls.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Dashboard should provide quick access to party management features and real-time updates on party status.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Develop Chat Functionality",
+            "description": "Implement real-time chat for party members to communicate within the party environment.",
+            "dependencies": [
+              3
+            ],
+            "details": "Ensure chat supports message history, notifications, and user presence indicators for effective communication.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Create Waiting List Management",
+            "description": "Design and implement a waiting list system for parties that are full, allowing users to queue for open spots.",
+            "dependencies": [
+              3
+            ],
+            "details": "Waiting list should update dynamically and notify users when they can join the party.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Implement Composition Validation",
+            "description": "Develop logic to validate party composition rules such as roles, number of participants, and eligibility criteria.",
+            "dependencies": [
+              1,
+              3
+            ],
+            "details": "Validation should run on party creation and updates to ensure compliance with predefined rules.",
+            "status": "done",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Add Leadership Controls",
+            "description": "Provide party leaders with controls to manage members, invitations, chat moderation, and party settings.",
+            "dependencies": [
+              3,
+              4,
+              6
+            ],
+            "details": "Leadership controls should be intuitive and secure, enabling effective party management and conflict resolution.",
+            "status": "done",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Create Basic Session Management System",
+        "description": "Implement text-based session functionality with basic AI dungeon master responses",
+        "details": "Create session room interface with party member list and text-based interaction area. Implement basic AI dungeon master using rule-based responses with OpenAI API for more complex interactions. Create session state management for tracking campaign progress, character actions, and story developments. Add dice rolling functionality with various dice types (d4, d6, d8, d10, d12, d20, d100). Implement session logging and chat history storage. Create session pause/resume functionality. Add basic turn management for structured gameplay.",
+        "testStrategy": "Test session creation and joining, verify AI responses work appropriately, test dice rolling accuracy, validate session state persistence, test turn management",
+        "priority": "medium",
+        "dependencies": [
+          8,
+          4
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Session Room UI Development",
+            "description": "Design and implement the user interface for the session room, including player and DM views, chat, and interactive elements.",
+            "dependencies": [],
+            "details": "Create wireframes and mockups, implement responsive UI components, and ensure accessibility.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "AI Dungeon Master Integration",
+            "description": "Integrate AI logic to act as a dungeon master, handling narrative, rules, and player interactions.",
+            "dependencies": [
+              1
+            ],
+            "details": "Develop AI modules for story progression, NPC dialogue, and rule adjudication; connect to session room UI.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Session State Management",
+            "description": "Implement mechanisms to track and manage the current state of the game session.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Design data models for session state, implement state persistence, and ensure real-time updates.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Dice Rolling Mechanics",
+            "description": "Develop and integrate dice rolling functionality for game mechanics.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Implement visual and programmatic dice rolling, support for custom dice types, and result reporting.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Session Logging",
+            "description": "Create a system to log session events, actions, and outcomes for review and replay.",
+            "dependencies": [
+              3
+            ],
+            "details": "Design log schema, implement event capture, and provide log viewing/export features.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Pause/Resume Functionality",
+            "description": "Enable session pause and resume capabilities for players and the DM.",
+            "dependencies": [
+              3
+            ],
+            "details": "Implement pause/resume controls, state preservation, and session reconnection logic.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Turn Management",
+            "description": "Develop turn-based mechanics to manage player and NPC turns during gameplay.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Implement turn order logic, turn timer, and turn transition notifications.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "Implement Real-time Communication and WebSocket Integration",
+        "description": "Add WebSocket connections for real-time updates, chat, and live session interactions",
+        "details": "Set up WebSocket server using Socket.io for real-time communication. Implement real-time chat with message persistence and history. Add live session updates for party member actions, dice rolls, and AI responses. Create typing indicators and online/offline status for party members. Implement room-based messaging for different campaign sessions. Add real-time notifications for invitations, friend requests, and session updates. Create connection management with automatic reconnection and error handling. Implement message rate limiting and spam prevention.",
+        "testStrategy": "Test WebSocket connections, verify real-time messaging works reliably, test connection recovery, validate rate limiting, test multi-user session interactions",
+        "priority": "medium",
+        "dependencies": [
+          9
+        ],
+        "status": "pending",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Set up WebSocket Server",
+            "description": "Configure and launch a secure WebSocket server with SSL/TLS support, including lifecycle management and error handling.",
+            "dependencies": [],
+            "details": "Implement secure WebSocket (wss://) with SSL/TLS certificates, handle server start/stop lifecycle, and set up error handling and logging mechanisms for connection issues and message processing errors.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "Implement Connection Management",
+            "description": "Manage WebSocket connections with heartbeats, reconnection logic, and idle timeout handling to maintain robust and stable connections.",
+            "dependencies": [
+              1
+            ],
+            "details": "Add heartbeat/ping-pong messages to keep connections alive, detect dropped connections, implement automatic reconnection strategies, and define idle timeouts to close inactive connections gracefully.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 3,
+            "title": "Develop Real-Time Chat Functionality",
+            "description": "Create the core real-time chat features including message sending, receiving, and persistence for multi-user communication.",
+            "dependencies": [
+              1,
+              2
+            ],
+            "details": "Enable clients to send and receive chat messages in real time, store messages persistently for history, and ensure message integrity and ordering across multiple users.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 4,
+            "title": "Add Room-Based Messaging Support",
+            "description": "Implement chat rooms or channels to allow users to join specific groups and exchange messages within those rooms.",
+            "dependencies": [
+              3
+            ],
+            "details": "Design room management logic to create, join, and leave rooms; route messages only to users within the same room; and maintain room membership state.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 5,
+            "title": "Implement Typing Indicators",
+            "description": "Add real-time typing status notifications to inform users when others are typing in the chat.",
+            "dependencies": [
+              3,
+              4
+            ],
+            "details": "Send and broadcast typing events efficiently to room members, ensuring minimal overhead and timely updates without flooding the network.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 6,
+            "title": "Develop Live Session Updates",
+            "description": "Provide real-time updates about session state changes such as user join/leave events and other live status indicators.",
+            "dependencies": [
+              2,
+              4
+            ],
+            "details": "Track and broadcast session events like user presence, connection status, and session metadata changes to all relevant clients in real time.",
+            "status": "pending",
+            "testStrategy": ""
+          },
+          {
+            "id": 7,
+            "title": "Implement Notification System",
+            "description": "Create a notification mechanism to alert users about important events such as new messages, mentions, or system alerts.",
+            "dependencies": [
+              3,
+              4,
+              6
+            ],
+            "details": "Design notification delivery that prioritizes critical messages, supports user preferences, and integrates with the WebSocket message flow without causing backpressure.",
+            "status": "pending",
+            "testStrategy": ""
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2025-07-09T08:30:11.316Z",
+      "updated": "2025-07-10T14:04:08.785Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

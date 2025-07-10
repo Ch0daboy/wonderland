@@ -1,0 +1,218 @@
+.invitation-accept {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f9fafb;
+}
+
+.invitation-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+  padding: 30px;
+}
+
+.invitation-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.invitation-header h1 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.invitation-subtitle {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.campaign-info {
+  margin-bottom: 30px;
+}
+
+.campaign-info h2 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.campaign-description {
+  margin: 0 0 20px 0;
+  color: #555;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.campaign-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #333;
+}
+
+.login-prompt {
+  text-align: center;
+  padding: 30px;
+  background: #f0f9ff;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.login-prompt p {
+  margin: 0 0 20px 0;
+  color: #0369a1;
+  font-size: 16px;
+}
+
+.response-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 30px;
+}
+
+.character-form {
+  margin-bottom: 30px;
+}
+
+.character-form h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.response-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.error-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.error-message {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  color: #c66;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: #666;
+  font-size: 18px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .invitation-accept {
+    padding: 10px;
+  }
+  
+  .invitation-card {
+    padding: 20px;
+  }
+  
+  .invitation-header h1 {
+    font-size: 24px;
+  }
+  
+  .campaign-info h2 {
+    font-size: 20px;
+  }
+  
+  .response-actions {
+    flex-direction: column;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .invitation-card {
+    padding: 15px;
+  }
+  
+  .invitation-header h1 {
+    font-size: 22px;
+  }
+  
+  .campaign-info h2 {
+    font-size: 18px;
+  }
+  
+  .campaign-details {
+    padding: 15px;
+  }
+}
